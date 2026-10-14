@@ -1,6 +1,8 @@
 # Sign in and use dashboards
 
-The screenshots on this page show an isolated Krate test installation. Your organisation's addresses, account names and figures will differ. Shared sign-in for Grafana and Perses is still being verified for Phase 4. Ask your administrator whether it is enabled at your site.
+The screenshots on this page show an isolated Krate test installation. Your organisation's addresses, account names and figures will differ. They illustrate the steps only and are not verification evidence. Shared sign-in for Grafana and Perses is still being verified for Phase 4. Ask your administrator whether it is enabled at your site.
+
+Phase 4 status (2026-10-14): the formal Rocky check of commit 959fed2 did not pass (88 passed, 10 failed, 1 skipped). Fixes are in commit bfd1158 on branch feat/keycloak-phase4, reviewed but not yet gate-proven. Still to do: a targeted Rocky re-check with state preserved, fresh-VM formal gates, and owner sign-off.
 
 Your administrator gives you the web address for each dashboard and access to it. Keep your password and one-time codes private. On your first sign-in, follow any prompts to change your temporary password and set up an authenticator app.
 
