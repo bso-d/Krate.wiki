@@ -1,9 +1,7 @@
-# Get the installation package
-
 Krate installs from one **package** (also called a bundle): a compressed file that holds the cluster
 files, the `krate` command, every Docker image the installation needs and the monitoring files. You
 either download a ready-made package or build one on a machine that has internet access, and then
-copy it to the server, which needs none.[^readme]
+copy it to the server, which needs none. The [README](https://github.com/bso-d/Krate/blob/main/README.md) covers the whole flow.
 
 ## Pick the right package
 
@@ -17,7 +15,7 @@ server.
 
 Ready-made packages carry the Docker packages for Ubuntu 24.04 only. **For an Ubuntu 22.04 server,**
 build the package yourself with `jammy` (Option B), or install Docker on the server yourself and skip
-`./krate docker-install`.[^readme]
+`./krate docker-install`.
 
 ## Option A: download a ready-made package
 
@@ -29,7 +27,7 @@ build the package yourself with `jammy` (Option B), or install Docker on the ser
    yourself (Option B).
 3. Download the `.tar.gz` for your processor type and the `.sha256` file that sits beside it. The
    release also lists an image-list file; keep it if you want a record of exactly which images the
-   package holds.[^readme]
+   package holds.
 
 ## Option B: build the package yourself
 
@@ -37,15 +35,14 @@ Do this on a connected machine, not on the server.
 
 **You need:** Docker Engine 25.0.3 or newer with Docker Compose, Bash, Git, Python 3, Node.js and
 npm (for the Kafbat UI image; Node.js 22 is recommended), and GNU Make 4.0 or newer. On macOS install
-GNU Make with `brew install make`; it is called `gmake`, and `./krate` finds it for you.[^readme]
+GNU Make with `brew install make`; it is called `gmake`, and `./krate` finds it for you. The [README](https://github.com/bso-d/Krate/blob/main/README.md) lists these
+requirements.
 
 **Python needs a certificate store.** The build downloads files over HTTPS with Python. A Python
 without a certificate store, for example the one from the python.org installer on macOS, stops at the
 first download and prints:
 
-```text
-build.py: Python could not verify an HTTPS certificate (CERTIFICATE_VERIFY_FAILED). A Python without a certificate store does this, for example the python.org installer on macOS: run "Install Certificates.command" in its Applications folder once, or run the build with SSL_CERT_FILE=/etc/ssl/cert.pem. Behind an HTTPS-inspecting proxy, add its CA to that file.
-```
+> build.py: Python could not verify an HTTPS certificate (CERTIFICATE_VERIFY_FAILED). A Python without a certificate store does this, for example the python.org installer on macOS: run "Install Certificates.command" in its Applications folder once, or run the build with SSL_CERT_FILE=/etc/ssl/cert.pem. Behind an HTTPS-inspecting proxy, add its CA to that file.
 
 Fix it once, before you build. On macOS, run **Install Certificates.command** in the Python folder under
 Applications. Or point the build at your system's certificate file; on macOS this command built the
@@ -75,12 +72,12 @@ Behind a proxy that inspects HTTPS, add the proxy's certificate authority to tha
 
    The last word chooses the Docker installation packages to include: by default `noble` (Ubuntu
    24.04) for Krate and `rhel9` for EPC; `jammy` selects Ubuntu 22.04 and `none` leaves them
-   out.[^readme]
+   out.
 
    The command builds the Kafbat UI image for the server's processor (this takes several minutes
    and needs internet access), downloads the Docker packages, saves every pinned image, checks the
    result and collects the source code that goes with the open-source components in the images (this
-   also needs internet access).[^readme][^sources]
+   also needs internet access). [LICENSE-SOURCES.md](https://github.com/bso-d/Krate/blob/main/LICENSE-SOURCES.md) explains that source code.
 
    **Plan about half an hour and 6 GB of free disk space on the build machine.** On one measured run
    with a fast connection, `./krate package v1 arm64` took about 25 minutes. The package came to
@@ -104,7 +101,8 @@ Behind a proxy that inspects HTTPS, add the proxy's certificate authority to tha
    archive (one file; only above 2 GiB is it split into `…-sources.tar.part…` pieces, which you join
    with `cat krate-kraft-v1-amd64-sources.tar.part* > krate-kraft-v1-amd64-sources.tar`). The image list
    records the exact images, their checksums and their processor type; a copy is also inside the
-   package.[^readme][^sources]
+   package. [LICENSE-SOURCES.md](https://github.com/bso-d/Krate/blob/main/LICENSE-SOURCES.md) names the archive files and shows how to join and check a split
+   archive.
 
    If the build stops because the source of a component could not be fetched, run it again with
    internet access. For a package that is only for your own use,
@@ -117,12 +115,16 @@ run **from the repository root** (the directory that holds the `Makefile`; from 
 `cd ..`); `make help` lists every target and variable:
 
 ```bash
-make kafbat-ui ARCH=amd64                                   # build the customised Kafbat UI image
-make docker-debs UBUNTU_VERSION=noble ARCH=amd64            # Docker packages for Ubuntu (jammy also works)
-make docker-rpms RHEL_VERSION=9 ARCH=amd64                  # Docker packages for RHEL
+make kafbat-ui ARCH=amd64
+make docker-debs UBUNTU_VERSION=noble ARCH=amd64
+make docker-rpms RHEL_VERSION=9 ARCH=amd64
 make bundle VERSION=v1 MODE=kraft ARCH=amd64 INCLUDE_DOCKER=1
 make bundle VERSION=v1 MODE=epc ARCH=amd64 TARGET_OS=rhel9 INCLUDE_DOCKER=1
 ```
+
+`kafbat-ui` builds the customised Kafbat UI image. `docker-debs` prepares the Docker packages for Ubuntu
+(`UBUNTU_VERSION=jammy` also works) and `docker-rpms` those for RHEL. `bundle` then builds the package:
+`MODE=kraft` for Krate, `MODE=epc` for EPC.
 
 Build Krate and EPC packages separately when you include Docker packages, because they need
 different operating-system packages. `NO_PULL=1` reuses images already on the build machine, which
@@ -145,9 +147,9 @@ package to `dist/krate-kraft-v1-amd64.tar.gz`, with its `.sha256` file and image
    ```
 
    The line it prints must end in `OK`. If it does not, the copy is damaged or incomplete: copy it
-   again, and do not install it.[^readme]
+   again, and do not install it.
 
 Next: [Install Krate](Install-Krate).
 
-[^readme]: [README](https://github.com/bso-d/Krate/blob/main/README.md): editions, ready-made downloads, build requirements, packaging and installation on a VM
-[^sources]: [Source code of the open-source components](https://github.com/bso-d/Krate/blob/main/LICENSE-SOURCES.md): the corresponding source that ships with the open-source components of the images
+More detail: the [README](https://github.com/bso-d/Krate/blob/main/README.md) covers editions, downloads and installation; [LICENSE-SOURCES.md](https://github.com/bso-d/Krate/blob/main/LICENSE-SOURCES.md) covers the
+source archive.
