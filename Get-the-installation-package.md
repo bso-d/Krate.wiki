@@ -42,7 +42,7 @@ requirements.
 without a certificate store, for example the one from the python.org installer on macOS, stops at the
 first download and prints:
 
-> build.py: Python could not verify an HTTPS certificate (CERTIFICATE_VERIFY_FAILED). A Python without a certificate store does this, for example the python.org installer on macOS: run "Install Certificates.command" in its Applications folder once, or run the build with SSL_CERT_FILE=/etc/ssl/cert.pem. Behind an HTTPS-inspecting proxy, add its CA to that file.
+> build.py: Python could not verify the HTTPS certificate of a download (unable to get local issuer certificate). If this Python has no certificate store (the python.org installer on macOS, until "Install Certificates.command" in /Applications/Python 3.x/ has run), run that once, or point SSL_CERT_FILE at the system CA bundle (macOS /etc/ssl/cert.pem, Debian/Ubuntu /etc/ssl/certs/ca-certificates.crt). Behind an HTTPS-inspecting proxy, use a copy of that bundle with the proxy's CA appended.
 
 Fix it once, before you build. On macOS, run **Install Certificates.command** in the Python folder under
 Applications. Or point the build at your system's certificate file; on macOS this command built the
@@ -52,7 +52,8 @@ package:
 SSL_CERT_FILE=/etc/ssl/cert.pem ./krate package v1 arm64
 ```
 
-Behind a proxy that inspects HTTPS, add the proxy's certificate authority to that file as well.
+Behind a proxy that inspects HTTPS, point `SSL_CERT_FILE` at a copy of that file with the proxy's
+certificate authority appended.
 
 1. Get the repository and go into the edition's directory.
 

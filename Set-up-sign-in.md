@@ -283,9 +283,9 @@ sudo ./krate identity users enable alex
 
 The person can then sign in as before.
 
-If Grafana and Perses also use Krate sign-in, their sessions end later than Kafbat's: Grafana within
-about five minutes and Perses at its next refresh (15 minutes by default). Keycloak's own "Sign out all
-active sessions" does **not** end a Kafbat session, so use `users logout`.
+If Grafana and Perses also use Krate sign-in, their sessions end later than Kafbat's, within about five
+minutes. Keycloak's own "Sign out all active sessions" does **not** end a Kafbat session, so use
+`users logout`.
 
 ### Give someone a different role
 
