@@ -7,3 +7,4 @@
 5. [Company sign-in with PingFederate](Company-sign-in-with-PingFederate)
 6. [Use Krate](Use-Krate)
 7. [Troubleshooting and maintenance](Troubleshooting-and-maintenance)
+8. [Krate Studio](Krate-Studio)
